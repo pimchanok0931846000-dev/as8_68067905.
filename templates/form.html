@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% block title %}Form{% endblock %}
+
+{% block content %}
+
+<style>
+body {
+    font-family: Arial;
+    background: #f4f4f4;
+}
+
+.banner {
+    height: 300px;
+    background: url("https://images.unsplash.com/photo-1501004318641-b39e6451bec6") no-repeat center;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.form-box {
+    width: 400px;
+    margin: -50px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+.form-box h3 {
+    background: #007bff;
+    color: white;
+    padding: 10px;
+    margin: -20px -20px 20px -20px;
+    border-radius: 10px 10px 0 0;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+}
+
+button {
+    padding: 10px;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+.save {
+    background: green;
+}
+
+.clear {
+    background: red;
+}
+
+</style>
+
+<div class="banner">
+    ยินดีต้อนรับสู่เว็บไซต์รายวิชา ICT12367
+</div>
+
+<div class="form-box">
+    <h3>แบบฟอร์มบันทึกข้อมูลประชากร</h3>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <input type="text" name="name" placeholder="ชื่อ-นามสกุล" required>
+        <input type="number" name="age" placeholder="อายุ" required>
+        <input type="text" name="address" placeholder="ที่อยู่" required>
+
+        <button type="submit" class="save">บันทึกข้อมูล</button>
+        <button type="reset" class="clear">ล้างข้อมูล</button>
+    </form>
+</div>
+
+{% if name %}
+<div class="form-box" style="margin-top:20px;">
+    <h3>ข้อมูลที่บันทึก</h3>
+    <p>ชื่อ: {{ name }}</p>
+    <p>อายุ: {{ age }}</p>
+    <p>ที่อยู่: {{ address }}</p>
+</div>
+{% endif %}
+
+{% endblock %}
